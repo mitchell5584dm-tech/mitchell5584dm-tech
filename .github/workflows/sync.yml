@@ -1,0 +1,30 @@
+# .github/workflows/sync.yml
+name: Mirror Code Ecosystem
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  sync_repositories:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Access Repository Source
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+
+    - name: Push Code Mirror to Destination
+      run: |
+        # Configure local git authority securely
+        git config --global user.name "Arcana Automation"
+        git config --global user.email "bot@arcana-forensics.com"
+        
+        # Inject target authenticated remote url string safely
+        # Note: Ensure GITLAB_SYNC_TOKEN is stored in your GitHub Repository Secrets
+        git remote add upstream https://oauth2:${{ secrets.GITLAB_SYNC_TOKEN }}@://gitlab.com
+        
+        # Force dynamic unidirectional push tracking to mirror main branch cleanly
+        git push --force upstream main
+ 
