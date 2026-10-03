@@ -6,25 +6,17 @@ Arcana-Forensics develops digital forensics and data protection software for ind
 
 ### Why individuals and companies choose Arcana-Forensics
 * **Full user control:** 100% offline and air-gap capable. Your data is never uploaded, shared, or exposed to a third-party breach.
-* **Enterprise-grade capability:** 200+ artifact parsers and 40+ OSINT modules cover the same ground as large forensic suites.
+* **Enterprise-grade capability:** Open-source, auditable acquisition, vault sealing and custody tooling.
 * **Defensible reporting:** Comprehensive reports in under 5 minutes with strict SHA-256 chain-of-custody logging.
 * **Rapid triage:** Device-access auditing, Linux forensics, SMB audits, and password health checks in minutes.
 
 ### Our work
-* [all-in-one-suite](https://github.com/mitchell5584dm-tech/all-in-one-suite) — unified toolkit: tools, scripts, and forensic workflows in one offline-first package
-* [arcana-forensics-suite](https://github.com/mitchell5584dm-tech/arcana-forensics-suite) — core suite: offline credential auditing, license portal, and triage tooling
-* [Security-Operations-Forensics-Toolkit](https://github.com/mitchell5584dm-tech/Security-Operations-Forensics-Toolkit) — free offline Linux triage plus Crucible Pro password health check
-* [forensics-orchestrator](https://github.com/mitchell5584dm-tech/forensics-orchestrator) — automated pipeline: collect → parse → analyze → report
-* [LinuxForensics](https://github.com/mitchell5584dm-tech/LinuxForensics) — browser history collection with HTML dashboards & JSON timelines, fully offline
-* [arcana-suite](https://github.com/mitchell5584dm-tech/arcana-suite) — OSINT + mobile forensics engine with structured timeline analysis
-* [Moto-g-stylus-linux](https://github.com/mitchell5584dm-tech/Moto-g-stylus-linux) — Linux environment setup supporting mobile data-protection workflows
+* [00Arcana-Forensic00](https://github.com/00Arcana-Forensic00/00Arcana-Forensic00) — flagship: air-gapped evidence acquisition, AES-256-GCM vault sealing, and a hash-chained custody ledger (Rust, MIT Community Edition)
+* [alpha-inventory](https://github.com/mitchell5584dm-tech/alpha-inventory) — FIFO inventory engine with alerts, dashboard, and reorder reports
+* [arcana-forensics-suite](https://github.com/mitchell5584dm-tech/arcana-forensics-suite) — licensing service and storefront (being folded into the flagship)
 
-### Licensing
-Simple, one-time lifetime licenses. No annual renewals. No surprise fees.
-
-**Full Arcana-Forensics Suite — $45 (Lifetime License)**
-Includes the complete Forensics Orchestrator, LinuxForensics module, and full source access.
-[Get Instant Access](https://arcana-forensics.com)
+### Licensing and pricing
+See the current plans at [arcana-forensics.com](https://arcana-forensics.com/site/pricing.html). The Community Edition is free and open source.
 
 ---
 *Arcana-Forensics · Melbourne, FL*
