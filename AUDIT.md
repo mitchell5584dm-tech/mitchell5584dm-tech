@@ -26,7 +26,7 @@ Read-only audit of all 15 repos. Nothing has been changed, pushed, archived or d
 3. The Pro script says it "checks Stripe license via buy.stripe.com". A Payment Link cannot verify a license, so this claim is false.
 4. `arcana-suite/stripe/payment_links.md` still has `YOUR_SCOUT_LINK` placeholders.
 5. `arcana-forensics-suite/licenses.db` is committed. It holds 4 license rows, including customer emails and Stripe transaction IDs, in a private repo. It should be removed from git history.
-6. The webhook verifies signatures by hand. Replace with `stripe.Webhook.construct_event`, which the `stripe` package already in requirements provides.
+6. The live webhook already uses `stripe.Webhook.construct_event`. A dead hand-rolled verifier was left in `app.py`; it is removed in arcana-forensics-suite#4.
 7. No literal keys or secrets were found in any repo (pattern scan).
 8. I have no Stripe connector in this session, so I could not check the live dashboard: whether the links are active, their amounts, or the webhook status.
 
@@ -44,7 +44,7 @@ Read-only audit of all 15 repos. Nothing has been changed, pushed, archived or d
 
 ## Test results (run by me, today; not third-party)
 - Flagship Rust: `cargo test --workspace --offline` passed (vault and KDF tests included).
-- Flagship `recon` (Python): **collection error**, `pyo3_runtime.PanicException`. This looks like an environment/cryptography-package mismatch. It needs investigation, not a claim of "passing".
+- Flagship `recon` (Python): 40 passed in a clean virtualenv (self-run). The earlier collection error was a broken system `cryptography` package in the sandbox, not a repo bug.
 - alpha-inventory: 4 passed, 0 failed.
 - arcana-suite backend: 4 test files fail at collection.
 
