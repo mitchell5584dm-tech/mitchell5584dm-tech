@@ -37,6 +37,7 @@ def ask(cfg: Config, case_id: str, question: str, chunks: list[Chunk], *,
         "coverage": result["coverage"],
         "rejected": len(result["rejected"]),
         "schema_ok": result["schema_ok"],
+        "chunk_id_repairs": result["chunk_id_repairs"],
         "injection_flags": flags,
     })
     return {"banner": BANNER, "tier": tier.name, "injection_flags": flags, **result}

@@ -72,45 +72,74 @@ def _norm(s: str) -> str:
     return " ".join(s.split())
 
 
-def _check(claim, by_id: dict[str, Chunk]) -> str | None:
-    """Return a rejection reason, or None if the claim is supported."""
+def _resolve(ref: dict, chunks: list[Chunk], by_id: dict[str, Chunk]) -> tuple[Chunk | None, str | None]:
+    """Find the chunk a ref points at.
+
+    Small models often get chunk ids wrong while quoting correctly. If the id is
+    unknown but the quote occurs in exactly one chunk, use that chunk; the claim
+    is still grounded by an exact quote and the repair is recorded. Ambiguous or
+    absent quotes are not repaired.
+    """
+    chunk = by_id.get(ref.get("chunk_id"))
+    if chunk is not None:
+        return chunk, None
+    quote = ref.get("quote")
+    if isinstance(quote, str) and quote.strip():
+        hits = [c for c in chunks if _norm(quote) in _norm(c.text)]
+        if len(hits) == 1:
+            return hits[0], hits[0].chunk_id
+    return None, None
+
+
+def _check(claim, chunks: list[Chunk], by_id: dict[str, Chunk]) -> tuple[str | None, list[dict]]:
+    """Return (rejection reason or None, list of chunk-id repairs made)."""
     if not isinstance(claim, dict) or not isinstance(claim.get("statement"), str):
-        return "malformed claim"
+        return "malformed claim", []
     refs = claim.get("evidence")
     if not isinstance(refs, list) or not refs:
-        return "no evidence cited"
-    quotes = []
+        return "no evidence cited", []
+    quotes, repairs = [], []
     for ref in refs:
         if not isinstance(ref, dict):
-            return "malformed evidence ref"
-        chunk = by_id.get(ref.get("chunk_id"))
+            return "malformed evidence ref", []
         quote = ref.get("quote")
-        if chunk is None:
-            return f"unknown chunk {ref.get('chunk_id')!r}"
         if not isinstance(quote, str) or not quote.strip():
-            return "empty quote"
+            return "empty quote", []
+        chunk, fixed_to = _resolve(ref, chunks, by_id)
+        if chunk is None:
+            if ref.get("chunk_id") not in by_id and not any(_norm(quote) in _norm(c.text) for c in chunks):
+                return "quote not found in any evidence chunk", []
+            return f"unknown chunk {ref.get('chunk_id')!r}", []
         if _norm(quote) not in _norm(chunk.text):
-            return "quote not found in cited chunk"
+            return "quote not found in cited chunk", []
+        if fixed_to:
+            repairs.append({"cited": ref.get("chunk_id"), "resolved_to": fixed_to})
         quotes.append(_norm(quote))
     cited = " ".join(quotes)
     for num in re.findall(r"\d+(?:[.,:/-]\d+)*", claim["statement"]):
         if num not in cited:
-            return f"number {num!r} not present in cited quotes"
-    return None
+            return f"number {num!r} not present in cited quotes", []
+    return None, repairs
 
 
 def verify_claims(claims: list[dict] | None, chunks: list[Chunk]) -> dict:
     if claims is None:
-        return {"supported": [], "rejected": [], "schema_ok": False, "coverage": 0.0}
+        return {"supported": [], "rejected": [], "schema_ok": False,
+                "chunk_id_repairs": [], "coverage": 0.0}
     by_id = {c.chunk_id: c for c in chunks}
-    supported, rejected = [], []
+    supported, rejected, repairs = [], [], []
     for claim in claims:
-        reason = _check(claim, by_id)
-        (rejected.append({"claim": claim, "reason": reason}) if reason else supported.append(claim))
+        reason, fixed = _check(claim, chunks, by_id)
+        if reason:
+            rejected.append({"claim": claim, "reason": reason})
+        else:
+            supported.append(claim)
+            repairs += fixed
     total = len(claims)
     return {
         "supported": supported,
         "rejected": rejected,
         "schema_ok": True,
+        "chunk_id_repairs": repairs,
         "coverage": (len(supported) / total) if total else 1.0,
     }

@@ -34,9 +34,24 @@ class Grounding(unittest.TestCase):
         self.assertEqual(r["supported"], [])
         self.assertIn("quote not found", r["rejected"][0]["reason"])
 
-    def test_unknown_chunk_rejected(self):
-        r = verify_claims(parse_claims(reply("x", "failed", "nope#9")), [CHUNK])
+    def test_unknown_chunk_with_ambiguous_quote_rejected(self):
+        two = [CHUNK, Chunk("b#0", "b", "failed again")]
+        r = verify_claims(parse_claims(reply("x", "failed", "nope#9")), two)
         self.assertIn("unknown chunk", r["rejected"][0]["reason"])
+
+    def test_wrong_chunk_id_repaired_when_quote_unique(self):
+        r = verify_claims(parse_claims(reply("Login failed 3 times", "failed 3 times", "log.txt#1")), [CHUNK])
+        self.assertEqual(len(r["supported"]), 1)
+        self.assertEqual(r["chunk_id_repairs"], [{"cited": "log.txt#1", "resolved_to": "log.txt#0"}])
+
+    def test_wrong_chunk_id_not_repaired_when_quote_ambiguous(self):
+        two = [CHUNK, Chunk("log.txt#1", "log.txt", CHUNK.text)]
+        r = verify_claims(parse_claims(reply("Login failed 3 times", "failed 3 times", "log.txt#9")), two)
+        self.assertEqual(r["supported"], [])
+
+    def test_wrong_chunk_id_and_fake_quote_rejected(self):
+        r = verify_claims(parse_claims(reply("Admin logged in", "admin logged in", "log.txt#1")), [CHUNK])
+        self.assertEqual(r["supported"], [])
 
     def test_number_not_in_quote_rejected(self):
         r = verify_claims(parse_claims(reply("Login failed 7 times", "failed 3 times")), [CHUNK])
