@@ -15,6 +15,9 @@ Arcana-Forensics develops digital forensics and data protection software for ind
 * [alpha-inventory](https://github.com/mitchell5584dm-tech/alpha-inventory) — FIFO inventory engine with alerts, dashboard, and reorder reports
 * [arcana-forensics-suite](https://github.com/mitchell5584dm-tech/arcana-forensics-suite) — licensing service and storefront (being folded into the flagship)
 
+### Local AI assistant (proposal + scaffold)
+See [docs/HYBRID_LLM_DESIGN.md](docs/HYBRID_LLM_DESIGN.md) and [docs/LOCAL_SETUP.md](docs/LOCAL_SETUP.md). Loopback-only, cite-or-abstain, hash-chained call log. Early scaffold, not yet run against a real model.
+
 ### Licensing and pricing
 See the current plans at [arcana-forensics.com](https://arcana-forensics.com/site/pricing.html). The Community Edition is free and open source.
 
