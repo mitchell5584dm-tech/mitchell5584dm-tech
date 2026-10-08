@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+arcana_llm_ledger.jsonl
+*.gguf
