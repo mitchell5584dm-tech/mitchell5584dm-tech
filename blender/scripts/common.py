@@ -82,7 +82,7 @@ def setup_world(sun_energy=3.0, sky=(0.45, 0.65, 0.9)):
     bpy.context.active_object.data.energy = sun_energy
 
 
-def setup_camera(loc=(14, -14, 9), target=(0, 0, 1.5)):
+def setup_camera(loc=(20, -22, 14), target=(0, -3, 1.5)):
     bpy.ops.object.camera_add(location=loc)
     cam = bpy.context.active_object
     cam.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()

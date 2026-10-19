@@ -26,7 +26,8 @@ bpy.ops.wm.save_as_mainfile(filepath=base + ".blend")
 bpy.ops.export_scene.gltf(filepath=base + ".glb")
 if a.render:
     s = bpy.context.scene
-    s.render.engine = "BLENDER_EEVEE_NEXT" if bpy.app.version >= (4, 2, 0) else "BLENDER_EEVEE"
+    s.render.engine = "CYCLES"  # CPU path works headless (EEVEE needs a GPU/EGL)
+    s.cycles.device, s.cycles.samples, s.cycles.use_denoising = "CPU", 32, False
     s.render.resolution_x, s.render.resolution_y = 1280, 720
     s.render.filepath = base + ".png"
     bpy.ops.render.render(write_still=True)
