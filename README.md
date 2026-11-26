@@ -1,22 +1,30 @@
-# Arcana-Forensics
+# David Mitchell
 
-**Offline-First. Defensible Reports. Your Data Stays Yours.**
+Founder of **Arcana Forensics** and **Ice Ice Hammer** — one offline, one online,
+both built to keep the user's stuff theirs.
 
-Arcana-Forensics develops digital forensics and data protection software for individuals, families, and companies that require rigorous safeguarding of sensitive information. Every module runs locally: no cloud dependencies, no telemetry, and your data never leaves your hardware.
+## Arcana Forensics — Acquire. Seal. Verify.
 
-### Why individuals and companies choose Arcana-Forensics
-* **Full user control:** 100% offline and air-gap capable. Your data is never uploaded, shared, or exposed to a third-party breach.
-* **Enterprise-grade capability:** Open-source, auditable acquisition, vault sealing and custody tooling.
-* **Defensible reporting:** Comprehensive reports in under 5 minutes with strict SHA-256 chain-of-custody logging.
-* **Rapid triage:** Device-access auditing, Linux forensics, SMB audits, and password health checks in minutes.
+Air-gapped evidence acquisition with an AES-256-GCM vault and a signed custody
+ledger. Rust core, Python Recon for glare-damaged document photos. The Community
+Edition is open source (MIT); the youth platform (ICE WALL / KILN) is a charity
+project in development — no pilot, and no real minors, until the safeguarding
+gates pass.
 
-### Our work
-* [00Arcana-Forensic00](https://github.com/00Arcana-Forensic00/00Arcana-Forensic00) — flagship: air-gapped evidence acquisition, AES-256-GCM vault sealing, and a hash-chained custody ledger (Rust, MIT Community Edition)
-* [alpha-inventory](https://github.com/mitchell5584dm-tech/alpha-inventory) — FIFO inventory engine with alerts, dashboard, and reorder reports
-* [arcana-forensics-suite](https://github.com/mitchell5584dm-tech/arcana-forensics-suite) — licensing service and storefront (being folded into the flagship)
+- [arcana-case-kit](https://github.com/mitchell5584dm-tech/arcana-case-kit) — the code
+- [arcana-forensics.com](https://arcana-forensics.com)
 
-### Licensing and pricing
-See the current plans at [arcana-forensics.com](https://arcana-forensics.com/site/pricing.html). The Community Edition is free and open source.
+## Ice Ice Hammer — live
+
+AI song studio for songwriters: lyrics in, finished song with vocals out. Stem
+mixing, instrument and MIDI recording, 24-bit WAV export. Live now.
+
+- [iceicehammer.com](https://iceicehammer.com) — Starter $5.99, Creator $9.49, Pro $22.99 a month
+
+## Currently
+
+- Arcana core: Argon2id vault, Ed25519-signed custody chain, 37 tests passing.
+- Ice Ice Hammer: Studio fixes shipped November 25, 2026.
 
 ---
-*Arcana-Forensics · Melbourne, FL*
+Melbourne, FL · hello@iceicehammer.com
